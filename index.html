@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8f4">
+    <meta name="description" content="Find trusted, verified household help for the way you live.">
+    <title>Hearthly — Find trusted help for home</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Hearthly home" data-page="browse">
+        <span class="brand-mark" aria-hidden="true">h</span>
+        <span>hearthly<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="browse">Find help</button>
+        <button class="nav-link" data-page="bookings">My bookings <span class="nav-count" id="booking-count">0</span></button>
+      </nav>
+      <div class="topbar-actions">
+        <button class="text-button helper-link" data-page="helper">I’m a helper</button>
+        <button class="icon-button notification-button" aria-label="Notifications" title="Notifications">♧<span class="notification-dot"></span></button>
+        <button class="avatar-button" id="account-button" aria-label="Open account">G</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="browse-page" class="page active">
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-icon">✳</span> GOOD HELP, GOOD HOME</div>
+            <h1>Home feels better<br>with <em>the right help.</em></h1>
+            <p>Meet trusted maids, nannies and babysitters who make everyday life a little lighter.</p>
+            <div class="hero-proof"><span class="proof-avatars"><i>A</i><i>M</i><i>R</i></span><span>Loved by <strong>2,400+</strong> happy households</span></div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="sun"></div><div class="art-leaf leaf-one"></div><div class="art-leaf leaf-two"></div>
+            <div class="art-house"><div class="roof"></div><div class="house-body"><div class="house-window"></div><div class="house-door"></div></div></div>
+            <div class="art-person"><div class="person-head"></div><div class="person-body"></div><div class="person-arm"></div></div>
+            <div class="art-flower flower-one">✿</div><div class="art-flower flower-two">✿</div>
+            <div class="art-caption"><span>♥</span> A little more room to breathe</div>
+          </div>
+          <div class="hero-sticker"><span>✦</span><strong>Good people.<br>Peace of mind.</strong></div>
+        </section>
+
+        <section class="search-panel" aria-label="Search helpers">
+          <label class="search-field">
+            <span class="field-icon">⌕</span>
+            <span class="search-label"><small>WHAT DO YOU NEED?</small><input id="search-input" type="search" placeholder="Try “nanny” or “cooking”"></span>
+          </label>
+          <label class="search-field location-field">
+            <span class="field-icon">⌖</span>
+            <span class="search-label"><small>YOUR NEIGHBOURHOOD</small><input id="location-input" type="text" placeholder="City or area" value="Bengaluru"></span>
+          </label>
+          <button class="search-submit" id="search-button">Find my person <span>→</span></button>
+        </section>
+
+        <section class="trust-strip">
+          <div><span class="trust-icon mint">✓</span><span><strong>Identity checked</strong><small>Every profile reviewed</small></span></div>
+          <div><span class="trust-icon peach">♡</span><span><strong>Real reviews</strong><small>From local families</small></span></div>
+          <div><span class="trust-icon lavender">⌂</span><span><strong>Flexible plans</strong><small>Find what fits your life</small></span></div>
+          <div class="trust-note">People first, always <span>✳</span></div>
+        </section>
+
+        <section class="discover-section">
+          <div class="section-heading">
+            <div><div class="eyebrow muted-eyebrow">YOUR NEXT GOOD THING</div><h2>Find your kind of help<span>.</span></h2></div>
+            <button class="filter-toggle" id="filter-toggle"><span>☷</span> Filters <span class="filter-count" id="filter-count">0</span></button>
+          </div>
+          <div class="service-chips" id="service-chips">
+            <button class="service-chip active" data-service="all"><span>✳</span> All helpers</button>
+            <button class="service-chip" data-service="maid"><span>⌂</span> Maids</button>
+            <button class="service-chip" data-service="nanny"><span>♡</span> Nannies</button>
+            <button class="service-chip" data-service="babysitter"><span>☼</span> Babysitters</button>
+          </div>
+          <div class="filter-row" id="filter-row">
+            <label>Service plan <select id="plan-filter"><option value="all">Any plan</option><option value="hourly">Hourly</option><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select></label>
+            <label>Experience <select id="experience-filter"><option value="all">Any experience</option><option value="1">1+ years</option><option value="3">3+ years</option><option value="5">5+ years</option></select></label>
+            <label class="availability-check"><input id="available-filter" type="checkbox"> Available this week</label>
+            <button id="clear-filters" class="clear-filters">Clear all</button>
+          </div>
+          <div class="results-meta"><span id="results-count">Showing helpers near Bengaluru</span><button class="sort-button" id="sort-button">Recommended <span>⌄</span></button></div>
+          <div class="helper-grid" id="helper-grid"></div>
+          <div class="empty-state hidden" id="empty-state"><span>⌕</span><h3>No helpers found just yet</h3><p>Try changing a filter or searching for something else.</p><button class="outline-button" id="empty-clear">Clear filters</button></div>
+          <div class="load-more-wrap"><button class="load-more" id="load-more">You’re all caught up <span>✳</span></button></div>
+        </section>
+        <section class="bottom-cta"><div><span class="eyebrow">A COMMUNITY BUILT ON CARE</span><h2>Are you a wonderful helper?</h2><p>Share what you do best. Find a family that feels like the right fit.</p></div><button class="cta-button" data-page="helper">Join our community <span>→</span></button><span class="cta-spark">✳</span></section>
+      </section>
+
+      <section id="bookings-page" class="page interior-page">
+        <div class="interior-heading"><div class="eyebrow muted-eyebrow">YOUR HOME, IN GOOD HANDS</div><h1>Your bookings<span>.</span></h1><p>All your requests and services, in one easy place.</p></div>
+        <div class="booking-tabs"><button class="booking-tab active" data-booking-filter="all">All bookings</button><button class="booking-tab" data-booking-filter="pending">Requests <span id="pending-count">0</span></button><button class="booking-tab" data-booking-filter="confirmed">Confirmed</button><button class="booking-tab" data-booking-filter="completed">Past services</button></div>
+        <div id="booking-list" class="booking-list"></div>
+      </section>
+
+      <section id="helper-page" class="page interior-page">
+        <div class="interior-heading"><div class="eyebrow muted-eyebrow">YOUR WORK, YOUR WAY</div><h1>Hello, <em>Neha.</em></h1><p>Here’s what’s happening with your helper profile.</p></div>
+        <div class="helper-dashboard">
+          <div class="dashboard-card profile-status-card"><div class="card-topline"><span class="dashboard-icon">✳</span><span class="status-pill status-green">Profile active</span></div><h2>Your profile is looking good</h2><p>Families can discover your profile and send you service requests.</p><div class="profile-progress"><span style="width: 82%"></span></div><small>Profile completeness <strong>82%</strong></small><button class="outline-button" id="edit-profile">Edit your profile <span>→</span></button></div>
+          <div class="dashboard-card"><div class="card-topline"><span class="dashboard-icon peach">♡</span><span class="card-kicker">THIS MONTH</span></div><div class="metric-number" id="helper-earnings">₹0</div><p class="metric-caption">Estimated earnings <span class="muted">(view only)</span></p><div class="metric-foot">Based on your completed services</div></div>
+          <div class="dashboard-card"><div class="card-topline"><span class="dashboard-icon lavender">▤</span><span class="card-kicker">YOUR SCHEDULE</span></div><h3>Availability</h3><p>Let families know when you’re open to work.</p><label class="switch-row"><span>Available for requests</span><input id="availability-switch" type="checkbox" checked><i></i></label></div>
+        </div>
+        <div class="dashboard-section-title"><div><h2>New requests</h2><p>Take a moment to review each family’s needs.</p></div><span class="small-count" id="helper-request-count">0 requests</span></div>
+        <div id="helper-request-list" class="request-list"></div>
+        <div class="dashboard-section-title history-title"><div><h2>Work history</h2><p>Your completed and upcoming services.</p></div></div>
+        <div id="helper-history" class="booking-list compact-list"></div>
+      </section>
+
+      <section id="admin-page" class="page interior-page">
+        <div class="interior-heading admin-heading"><div><div class="eyebrow muted-eyebrow">HEARTHLY OPERATIONS</div><h1>Good morning, <em>Admin.</em></h1><p>A little overview of the community today.</p></div><span class="status-pill status-green">● System healthy</span></div>
+        <div class="admin-metrics">
+          <div class="dashboard-card"><span class="card-kicker">HOUSEHOLDS</span><div class="metric-number">2,481</div><div class="metric-foot positive">↗ 12% this month</div></div>
+          <div class="dashboard-card"><span class="card-kicker">VERIFIED HELPERS</span><div class="metric-number" id="verified-count">186</div><div class="metric-foot">Across 4 service categories</div></div>
+          <div class="dashboard-card"><span class="card-kicker">ACTIVE BOOKINGS</span><div class="metric-number" id="admin-booking-count">0</div><div class="metric-foot">Requests and confirmed services</div></div>
+          <div class="dashboard-card"><span class="card-kicker">AVG. RATING</span><div class="metric-number">4.8 <span class="rating-star">★</span></div><div class="metric-foot">From household feedback</div></div>
+        </div>
+        <div class="dashboard-section-title"><div><h2>Profiles to review</h2><p>Check helper profiles before approving them.</p></div><span class="small-count" id="review-count">3 pending</span></div>
+        <div class="admin-review-list" id="admin-review-list"></div>
+        <div class="dashboard-section-title history-title"><div><h2>Latest bookings</h2><p>Recent activity across the platform.</p></div><button class="text-button" data-page="bookings">View all →</button></div>
+        <div id="admin-recent-bookings" class="booking-list compact-list"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><a class="brand footer-brand" href="#" data-page="browse"><span class="brand-mark">h</span><span>hearthly<span class="brand-dot">.</span></span></a><span>Making a little more room for life. <span class="footer-heart">♥</span></span><button class="text-button" id="admin-link">Admin demo ↗</button></footer>
+
+    <div class="modal-backdrop hidden" id="modal-backdrop">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" id="modal-close" aria-label="Close dialog">×</button>
+        <div id="modal-content"></div>
+      </section>
+    </div>
+    <div class="toast hidden" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
